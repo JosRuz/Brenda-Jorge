@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brenda &amp; Jorge — Nuestra Boda</title>
+    <meta
+      name="description"
+      content="Acompáñanos a celebrar la boda de Brenda y Jorge. Encuentra todos los detalles, horarios y confirma tu asistencia."
+    />
+
+    <!-- Open Graph / Vista previa al compartir en WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Brenda &amp; Jorge — Nuestra Boda" />
+    <meta
+      property="og:description"
+      content="Con mucha alegría te invitamos a celebrar nuestro matrimonio. Conoce los detalles y confirma tu asistencia."
+    />
+    <meta property="og:image" content="assets/images/og-cover.jpg" />
+
+    <!-- Tipografía Editorial -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <header class="site-nav">
+      <div class="site-nav__inner">
+        <a class="site-nav__brand" href="#inicio">B &amp; J</a>
+        <nav aria-label="Navegación principal">
+          <ul class="site-nav__links">
+            <li><a href="#historia">Historia</a></li>
+            <li><a href="#eventos">Cuándo y Dónde</a></li>
+            <li><a href="#itinerario">Itinerario</a></li>
+            <li><a href="#vestimenta">Vestimenta</a></li>
+            <li><a href="#regalos">Regalos</a></li>
+            <li><a href="#rsvp">Confirmar</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Portada / Hero -->
+      <section id="inicio" class="hero">
+        <div class="hero__card reveal">
+          <span class="eyebrow">Nos Casamos</span>
+          <h1 class="hero__names">
+            Brenda <span class="hero__amp">&amp;</span> Jorge
+          </h1>
+          <p class="hero__date" id="hero-date">19 de Junio de 2027</p>
+          <p class="hero__location" id="hero-location">
+            Ciudad / Sede por confirmar
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#rsvp">Confirmar Asistencia</a>
+            <button class="btn btn--outline" id="add-calendar-btn" type="button">
+              Agregar al Calendario
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cuenta Regresiva -->
+      <section class="section section--alt" aria-labelledby="countdown-heading">
+        <div class="container">
+          <header class="section__header reveal">
+            <span class="eyebrow">Falta Poco</span>
+            <h2 id="countdown-heading" class="section__title">
+              Cuenta Regresiva para el Gran Día
+            </h2>
+            <div class="divider"></div>
+          </header>
+
+          <div class="countdown reveal" id="countdown" aria-live="polite">
+            <div class="countdown__item">
+              <span class="countdown__value" id="cd-days">00</span>
+              <span class="countdown__label">Días</span>
+            </div>
+            <div class="countdown__item">
+              <span class="countdown__value" id="cd-hours">00</span>
+              <span class="countdown__label">Horas</span>
+            </div>
+            <div class="countdown__item">
+              <span class="countdown__value" id="cd-minutes">00</span>
+              <span class="countdown__label">Minutos</span>
+            </div>
+            <div class="countdown__item">
+              <span class="countdown__value" id="cd-seconds">00</span>
+              <span class="countdown__label">Segundos</span>
+            </div>
+          </div>
+          <p class="countdown__status" id="countdown-status" hidden></p>
+        </div>
+      </section>
+
+      <!-- Bienvenida / Nuestra Historia -->
+      <section id="historia" class="section">
+        <div class="container">
+          <div class="story reveal">
+            <div class="story__photo-frame">
+              <!-- Reemplazar este bloque por: <img src="assets/images/pareja.jpg" alt="Brenda y Jorge" /> -->
+              <div class="story__placeholder">
+                <p>
+                  <strong>Espacio para fotografía principal</strong>
+                </p>
+                <p>
+                  Coloca tu foto en <code>assets/images/</code> y actualiza este bloque en <code>index.html</code>.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <span class="eyebrow">Nuestra Historia</span>
+              <h2 class="section__title">Unidos para siempre</h2>
+              <div class="divider" style="margin-left: 0; margin-bottom: 1.5rem"></div>
+              <p class="story__quote">
+                &ldquo;Hay momentos en la vida que son especiales por sí solos, pero compartirlos con quienes más queremos los vuelve inolvidables.&rdquo;
+              </p>
+              <p>
+                Con la bendición de nuestras familias y el corazón lleno de ilusión, queremos invitarlos a ser testigos del comienzo de nuestra nueva etapa juntos.
+              </p>
+              <p>
+                Aquí podrán consultar todos los detalles de la celebración y confirmar su asistencia.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cuándo y Dónde -->
+      <section id="eventos" class="section section--alt">
+        <div class="container">
+          <header class="section__header reveal">
+            <span class="eyebrow">Detalles del Evento</span>
+            <h2 class="section__title">Cuándo y Dónde</h2>
+            <div class="divider"></div>
+          </header>
+
+          <div class="grid-2 reveal">
+            <article class="card">
+              <h3 class="card__title">Ceremonia</h3>
+              <p class="card__time" id="ceremony-time">17:00 hrs</p>
+              <p class="card__meta" id="ceremony-place">
+                <strong>Nombre del Templo / Jardín</strong><br />
+                Dirección completa, Colonia, Ciudad
+              </p>
+              <a
+                class="btn btn--outline"
+                id="ceremony-map-link"
+                href="https://maps.google.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver en Google Maps
+              </a>
+            </article>
+
+            <article class="card">
+              <h3 class="card__title">Recepción</h3>
+              <p class="card__time" id="reception-time">19:00 hrs</p>
+              <p class="card__meta" id="reception-place">
+                <strong>Nombre del Salón / Hacienda</strong><br />
+                Dirección completa, Colonia, Ciudad
+              </p>
+              <a
+                class="btn btn--outline"
+                id="reception-map-link"
+                href="https://maps.google.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver en Google Maps
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Itinerario -->
+      <section id="itinerario" class="section">
+        <div class="container">
+          <header class="section__header reveal">
+            <span class="eyebrow">Programa</span>
+            <h2 class="section__title">Itinerario del Día</h2>
+            <div class="divider"></div>
+          </header>
+
+          <div class="timeline reveal">
+            <div class="timeline__item">
+              <span class="timeline__time">17:00 hrs</span>
+              <h3 class="timeline__title">Ceremonia</h3>
+              <p class="timeline__desc">Recepción de invitados e inicio de la ceremonia.</p>
+            </div>
+            <div class="timeline__item">
+              <span class="timeline__time">18:30 hrs</span>
+              <h3 class="timeline__title">Cóctel de Bienvenida</h3>
+              <p class="timeline__desc">Bebidas, bocadillos y música ambiental.</p>
+            </div>
+            <div class="timeline__item">
+              <span class="timeline__time">20:00 hrs</span>
+              <h3 class="timeline__title">Cena y Brindis</h3>
+              <p class="timeline__desc">Banquete especial para celebrar juntos.</p>
+            </div>
+            <div class="timeline__item">
+              <span class="timeline__time">21:30 hrs</span>
+              <h3 class="timeline__title">Primer Baile y Fiesta</h3>
+              <p class="timeline__desc">A disfrutar en la pista hasta el final de la noche.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Código de Vestimenta -->
+      <section id="vestimenta" class="section section--alt">
+        <div class="container">
+          <header class="section__header reveal">
+            <span class="eyebrow">Etiqueta</span>
+            <h2 class="section__title">Código de Vestimenta</h2>
+            <div class="divider"></div>
+          </header>
+
+          <div class="dress-code reveal">
+            <p>
+              <strong>Formal / Etiqueta</strong>
+            </p>
+            <p>
+              Agradecemos reservar el color blanco y tonos marfil exclusivamente para la novia.
+            </p>
+            <div class="swatches" aria-label="Paleta sugerida">
+              <span class="swatch" style="background-color: #5e705b" title="Verde salvia"></span>
+              <span class="swatch" style="background-color: #8f9e8b" title="Salvia claro"></span>
+              <span class="swatch" style="background-color: #b08d57" title="Dorado suave"></span>
+              <span class="swatch" style="background-color: #4a453e" title="Gris topo oscuro"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mesa de Regalos -->
+      <section id="regalos" class="section">
+        <div class="container">
+          <header class="section__header reveal">
+            <span class="eyebrow">Presentes</span>
+            <h2 class="section__title">Mesa de Regalos</h2>
+            <div class="divider"></div>
+          </header>
+
+          <div class="grid-2 reveal">
+            <article class="card">
+              <h3 class="card__title">Mesa en Tienda</h3>
+              <p class="card__meta">
+                Si deseas hacernos un obsequio, puedes consultar nuestra mesa de regalos registrada.
+              </p>
+              <a
+                class="btn btn--outline"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver Mesa de Regalos
+              </a>
+            </article>
+
+            <article class="card">
+              <h3 class="card__title">Lluvia de Sobres / Transferencia</h3>
+              <p class="card__meta">
+                Tu presencia es nuestro mejor regalo. Si prefieres contribuir a nuestra luna de miel, también contaremos con lluvia de sobres el día del evento.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- RSVP -->
+      <section id="rsvp" class="section section--alt">
+        <div class="container container--narrow">
+          <header class="section__header reveal">
+            <span class="eyebrow">Acompáñanos</span>
+            <h2 class="section__title">Confirmar Asistencia</h2>
+            <div class="divider"></div>
+          </header>
+
+          <p class="rsvp-note" id="rsvp-deadline-note">
+            Por favor confirma tu asistencia antes del 1 de Mayo de 2027.
+          </p>
+
+          <form class="rsvp-form reveal" id="rsvp-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="guest-name">Nombre completo *</label>
+                <input
+                  class="form-input"
+                  id="guest-name"
+                  name="nombre"
+                  type="text"
+                  required
+                  placeholder="Ej. María González"
+                />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="guest-contact">Teléfono o correo *</label>
+                <input
+                  class="form-input"
+                  id="guest-contact"
+                  name="contacto"
+                  type="text"
+                  required
+                  placeholder="WhatsApp o email"
+                />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="guest-attendance">¿Nos acompañarás? *</label>
+                <select class="form-select" id="guest-attendance" name="asistencia" required>
+                  <option value="Sí, asistiré">Sí, con mucho gusto asistiré</option>
+                  <option value="No podré asistir">Lamentablemente no podré asistir</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="guest-count">Número de personas</label>
+                <select class="form-select" id="guest-count" name="invitados">
+                  <option value="1">1 persona</option>
+                  <option value="2">2 personas</option>
+                  <option value="3">3 personas</option>
+                  <option value="4">4 personas</option>
+                </select>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label class="form-label" for="guest-notes">
+                  Restricciones alimentarias o canción sugerida
+                </label>
+                <textarea
+                  class="form-textarea"
+                  id="guest-notes"
+                  name="notas"
+                  rows="3"
+                  placeholder="Alergias, menú vegetariano o la canción que no puede faltar..."
+                ></textarea>
+              </div>
+            </div>
+
+            <button class="btn btn--primary" id="rsvp-submit-btn" type="submit" style="width: 100%">
+              Enviar Confirmación
+            </button>
+
+            <div class="form-status" id="rsvp-status" hidden></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="site-footer__names">Brenda &amp; Jorge</p>
+      <p>Con cariño, ¡esperamos celebrar contigo!</p>
+    </footer>
+
+    <script src="scripts/config.js"></script>
+    <script src="scripts/countdown.js"></script>
+    <script src="scripts/calendar.js"></script>
+    <script src="scripts/rsvp.js"></script>
+    <script src="scripts/main.js"></script>
+  </body>
+</html>
