@@ -38,6 +38,7 @@
             <li><a href="#historia">Historia</a></li>
             <li><a href="#eventos">Cuándo y Dónde</a></li>
             <li><a href="#itinerario">Itinerario</a></li>
+            <li><a href="#galeria">Galería</a></li>
             <li><a href="#vestimenta">Vestimenta</a></li>
             <li><a href="#regalos">Regalos</a></li>
             <li><a href="#rsvp">Confirmar</a></li>
@@ -47,8 +48,21 @@
     </header>
 
     <main>
-      <!-- Portada / Hero -->
+      <!-- Portada / Hero (Foto 01 — Principal) -->
       <section id="inicio" class="hero">
+        <div class="hero__media">
+          <img
+            id="hero-bg-img"
+            class="hero__bg-img"
+            src=""
+            alt="Brenda y Jorge — Fotografía principal de portada"
+          />
+          <div class="hero__overlay" aria-hidden="true"></div>
+          <span class="hero__placeholder-badge">
+            Foto 01 · Portada (assets/images/hero.jpg)
+          </span>
+        </div>
+
         <div class="hero__card reveal">
           <span class="eyebrow">Nos Casamos</span>
           <h1 class="hero__names">
@@ -100,20 +114,21 @@
         </div>
       </section>
 
-      <!-- Bienvenida / Nuestra Historia -->
+      <!-- Bienvenida / Nuestra Historia (Foto 02 — Secundaria 1) -->
       <section id="historia" class="section">
         <div class="container">
           <div class="story reveal">
-            <div class="story__photo-frame">
-              <!-- Reemplazar este bloque por: <img src="assets/images/pareja.jpg" alt="Brenda y Jorge" /> -->
-              <div class="story__placeholder">
-                <p>
-                  <strong>Espacio para fotografía principal</strong>
-                </p>
-                <p>
-                  Coloca tu foto en <code>assets/images/</code> y actualiza este bloque en <code>index.html</code>.
-                </p>
+            <div>
+              <div class="story__photo-frame">
+                <div class="photo-slot" id="photo-story">
+                  <img class="photo-slot__img" src="" alt="" />
+                  <div class="photo-slot__fallback">
+                    <p><strong>Foto 02 · Destacada 1</strong></p>
+                    <p><code>assets/images/destacada-1.jpg</code></p>
+                  </div>
+                </div>
               </div>
+              <p class="photo-caption" data-caption-for="photo-story"></p>
             </div>
 
             <div>
@@ -183,8 +198,24 @@
         </div>
       </section>
 
+      <!-- Interludio Editorial (Foto 03 — Secundaria 2) -->
+      <section class="interlude" aria-label="Fotografía destacada">
+        <div class="container">
+          <figure class="interlude__frame reveal" style="margin: 0 auto">
+            <div class="photo-slot interlude__slot" id="photo-interlude">
+              <img class="photo-slot__img" src="" alt="" loading="lazy" />
+              <div class="photo-slot__fallback">
+                <p><strong>Foto 03 · Destacada 2 (Panorámica)</strong></p>
+                <p><code>assets/images/destacada-2.jpg</code></p>
+              </div>
+            </div>
+            <figcaption class="photo-caption" data-caption-for="photo-interlude"></figcaption>
+          </figure>
+        </div>
+      </section>
+
       <!-- Itinerario -->
-      <section id="itinerario" class="section">
+      <section id="itinerario" class="section section--alt">
         <div class="container">
           <header class="section__header reveal">
             <span class="eyebrow">Programa</span>
@@ -212,6 +243,52 @@
               <span class="timeline__time">21:30 hrs</span>
               <h3 class="timeline__title">Primer Baile y Fiesta</h3>
               <p class="timeline__desc">A disfrutar en la pista hasta el final de la noche.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Galería Carrusel (Fotos 05 a 15) -->
+      <section id="galeria" class="section" aria-labelledby="gallery-heading">
+        <div class="container">
+          <header class="section__header reveal">
+            <span class="eyebrow">Nuestros Momentos</span>
+            <h2 id="gallery-heading" class="section__title">Galería Fotográfica</h2>
+            <div class="divider"></div>
+          </header>
+
+          <div class="carousel reveal" id="photo-carousel">
+            <div
+              class="carousel__track"
+              id="gallery-track"
+              role="region"
+              aria-label="Carrusel de fotografías"
+              tabindex="0"
+            ></div>
+
+            <div class="carousel__controls">
+              <div class="carousel__nav-group">
+                <button
+                  class="carousel__btn"
+                  id="gallery-prev"
+                  type="button"
+                  aria-label="Fotografía anterior"
+                >
+                  &#8592;
+                </button>
+                <button
+                  class="carousel__btn"
+                  id="gallery-next"
+                  type="button"
+                  aria-label="Siguiente fotografía"
+                >
+                  &#8594;
+                </button>
+              </div>
+
+              <div class="carousel__dots" id="gallery-dots" aria-label="Indicadores de galería"></div>
+
+              <span class="carousel__counter" id="gallery-counter">01 / 11</span>
             </div>
           </div>
         </div>
@@ -278,9 +355,9 @@
         </div>
       </section>
 
-      <!-- RSVP -->
+      <!-- RSVP + Foto 04 (Secundaria 3) -->
       <section id="rsvp" class="section section--alt">
-        <div class="container container--narrow">
+        <div class="container">
           <header class="section__header reveal">
             <span class="eyebrow">Acompáñanos</span>
             <h2 class="section__title">Confirmar Asistencia</h2>
@@ -291,73 +368,129 @@
             Por favor confirma tu asistencia antes del 1 de Mayo de 2027.
           </p>
 
-          <form class="rsvp-form reveal" id="rsvp-form" novalidate>
-            <div class="form-grid">
-              <div class="form-field">
-                <label class="form-label" for="guest-name">Nombre completo *</label>
-                <input
-                  class="form-input"
-                  id="guest-name"
-                  name="nombre"
-                  type="text"
-                  required
-                  placeholder="Ej. María González"
-                />
+          <div class="rsvp-layout reveal">
+            <div>
+              <div class="rsvp-photo-frame">
+                <div class="photo-slot" id="photo-rsvp">
+                  <img class="photo-slot__img" src="" alt="" loading="lazy" />
+                  <div class="photo-slot__fallback">
+                    <p><strong>Foto 04 · Destacada 3</strong></p>
+                    <p><code>assets/images/destacada-3.jpg</code></p>
+                  </div>
+                </div>
               </div>
-
-              <div class="form-field">
-                <label class="form-label" for="guest-contact">Teléfono o correo *</label>
-                <input
-                  class="form-input"
-                  id="guest-contact"
-                  name="contacto"
-                  type="text"
-                  required
-                  placeholder="WhatsApp o email"
-                />
-              </div>
-
-              <div class="form-field">
-                <label class="form-label" for="guest-attendance">¿Nos acompañarás? *</label>
-                <select class="form-select" id="guest-attendance" name="asistencia" required>
-                  <option value="Sí, asistiré">Sí, con mucho gusto asistiré</option>
-                  <option value="No podré asistir">Lamentablemente no podré asistir</option>
-                </select>
-              </div>
-
-              <div class="form-field">
-                <label class="form-label" for="guest-count">Número de personas</label>
-                <select class="form-select" id="guest-count" name="invitados">
-                  <option value="1">1 persona</option>
-                  <option value="2">2 personas</option>
-                  <option value="3">3 personas</option>
-                  <option value="4">4 personas</option>
-                </select>
-              </div>
-
-              <div class="form-field form-field--full">
-                <label class="form-label" for="guest-notes">
-                  Restricciones alimentarias o canción sugerida
-                </label>
-                <textarea
-                  class="form-textarea"
-                  id="guest-notes"
-                  name="notas"
-                  rows="3"
-                  placeholder="Alergias, menú vegetariano o la canción que no puede faltar..."
-                ></textarea>
-              </div>
+              <p class="photo-caption" data-caption-for="photo-rsvp"></p>
             </div>
 
-            <button class="btn btn--primary" id="rsvp-submit-btn" type="submit" style="width: 100%">
-              Enviar Confirmación
-            </button>
+            <form class="rsvp-form" id="rsvp-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="guest-name">Nombre completo *</label>
+                  <input
+                    class="form-input"
+                    id="guest-name"
+                    name="nombre"
+                    type="text"
+                    required
+                    placeholder="Ej. María González"
+                  />
+                </div>
 
-            <div class="form-status" id="rsvp-status" hidden></div>
-          </form>
+                <div class="form-field">
+                  <label class="form-label" for="guest-contact">Teléfono o correo *</label>
+                  <input
+                    class="form-input"
+                    id="guest-contact"
+                    name="contacto"
+                    type="text"
+                    required
+                    placeholder="WhatsApp o email"
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="guest-attendance">¿Nos acompañarás? *</label>
+                  <select class="form-select" id="guest-attendance" name="asistencia" required>
+                    <option value="Sí, asistiré">Sí, con mucho gusto asistiré</option>
+                    <option value="No podré asistir">Lamentablemente no podré asistir</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="guest-count">Número de personas</label>
+                  <select class="form-select" id="guest-count" name="invitados">
+                    <option value="1">1 persona</option>
+                    <option value="2">2 personas</option>
+                    <option value="3">3 personas</option>
+                    <option value="4">4 personas</option>
+                  </select>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label class="form-label" for="guest-notes">
+                    Restricciones alimentarias o canción sugerida
+                  </label>
+                  <textarea
+                    class="form-textarea"
+                    id="guest-notes"
+                    name="notas"
+                    rows="3"
+                    placeholder="Alergias, menú vegetariano o la canción que no puede faltar..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <button class="btn btn--primary" id="rsvp-submit-btn" type="submit" style="width: 100%">
+                Enviar Confirmación
+              </button>
+
+              <div class="form-status" id="rsvp-status" hidden></div>
+            </form>
+          </div>
         </div>
       </section>
     </main>
+
+    <!-- Visor Lightbox para Galería -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Visor de fotografía"
+      hidden
+    >
+      <button
+        class="lightbox__close"
+        id="lightbox-close"
+        type="button"
+        aria-label="Cerrar visor"
+      >
+        &times;
+      </button>
+
+      <div class="lightbox__stage">
+        <button
+          class="lightbox__nav"
+          id="lightbox-prev"
+          type="button"
+          aria-label="Foto anterior"
+        >
+          &#8592;
+        </button>
+        <img class="lightbox__img" id="lightbox-img" src="" alt="" />
+        <button
+          class="lightbox__nav"
+          id="lightbox-next"
+          type="button"
+          aria-label="Siguiente foto"
+        >
+          &#8594;
+        </button>
+      </div>
+
+      <p class="lightbox__meta" id="lightbox-meta"></p>
+    </div>
 
     <footer class="site-footer">
       <p class="site-footer__names">Brenda &amp; Jorge</p>
@@ -367,6 +500,7 @@
     <script src="scripts/config.js"></script>
     <script src="scripts/countdown.js"></script>
     <script src="scripts/calendar.js"></script>
+    <script src="scripts/gallery.js"></script>
     <script src="scripts/rsvp.js"></script>
     <script src="scripts/main.js"></script>
   </body>

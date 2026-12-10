@@ -1,6 +1,6 @@
 # Brenda & Jorge — Plan del Proyecto (Invitación Web Estática)
 
-Sitio web estático *mobile-first* para la invitación de boda de **Brenda & Jorge**, diseñado con estética **Editorial Clásica**, carga rápida, fácil de compartir por WhatsApp/QR y compatible con hosting gratuito.
+Sitio web estático *mobile-first* centrado en la fotografía de **Brenda & Jorge**, diseñado con estética **Editorial Clásica**, carga rápida (`loading="lazy"` en galería), fácil de compartir por WhatsApp/QR y compatible con hosting gratuito.
 
 ---
 
@@ -9,32 +9,26 @@ Sitio web estático *mobile-first* para la invitación de boda de **Brenda & Jor
 - **Stack técnico:** HTML5 + CSS3 + Vanilla JS (sin paso de compilación / zero-build).
 - **Idioma:** Español.
 - **Estilo visual:** Editorial Clásico (marfil, verde salvia, acentos dorados suaves y tipografía serif elegante).
-- **Confirmación (RSVP):** Formulario integrado compatible con **Formspree / Web3Forms** (envío directo por correo o panel sin servidor propio), con soporte opcional de parámetro `?invitados=2` en la URL para limitar lugares asignados.
+- **Confirmación (RSVP):** Formulario integrado compatible con **Formspree / Web3Forms**, con soporte de `?invitados=N` en la URL.
+- **Curaduría Fotográfica (15 fotografías seleccionadas):**
+  - **1 Fotografía Principal (Portada Hero):** Protagonista a pantalla completa con velo editorial suave para mantener legibilidad.
+  - **3 Fotografías Secundarias (Destacadas):** Distribuidas estratégicamente como respiros visuales a lo largo de la invitación (Nuestra Historia, Interludio Editorial entre secciones y Retrato de cierre antes del RSVP).
+  - **11 Fotografías en Carrusel + Lightbox:** Galería editorial horizontal con vista previa de la siguiente foto, navegación táctil/teclado y visor a pantalla completa.
 
 ---
 
 ## 2. Secciones del Sitio
 
-1. **Portada / Hero**
-   - Nombres (`Brenda & Jorge`), fecha, ciudad y frase de bienvenida.
-   - Animación sutil de entrada y botón para ir directo a los detalles o confirmar asistencia.
-2. **Cuenta Regresiva**
-   - Contador en tiempo real (días, horas, minutos y segundos) hacia la fecha de la ceremonia.
-3. **Nuestra Historia / Mensaje de Bienvenida**
-   - Breve dedicatoria para los invitados y espacio para fotografía principal.
-4. **Cuándo y Dónde (Ceremonia y Recepción)**
-   - Tarjetas separadas para Ceremonia y Recepción con horarios, dirección, botones directos a **Google Maps** y botón de **Agregar al Calendario (.ics)**.
-5. **Itinerario del Día**
-   - Línea de tiempo con los momentos clave (Ceremonia, Cóctel, Banquete, Baile).
-6. **Código de Vestimenta**
-   - Indicaciones de etiqueta (ej. Formal) y paleta sugerida / notas útiles.
-7. **Mesa de Regalos**
-   - Espacio modular para enlaces a tiendas departamentales o datos de transferencia / lluvia de sobres.
-8. **Confirmación de Asistencia (RSVP)**
-   - Formulario accesible con nombre, teléfono/correo, asistencia (Sí/No), número de acompañantes, restricciones alimentarias y canción sugerida.
-   - Integrado con Web3Forms o Formspree mediante atributo `action` / `fetch` sin recargar la página.
-9. **Preguntas Frecuentes / Notas**
-   - Políticas de niños, estacionamiento y contacto de apoyo.
+1. **Portada / Hero (`Foto 01`)** — Fotografía principal a sangre completa, nombres, fecha, ciudad y botones principales.
+2. **Cuenta Regresiva** — Días, horas, minutos y segundos hacia la ceremonia.
+3. **Nuestra Historia (`Foto 02`)** — Dedicatoria acompañada de la primera fotografía secundaria en marco editorial.
+4. **Cuándo y Dónde** — Tarjetas para Ceremonia y Recepción con Google Maps y `.ics`.
+5. **Interludio Editorial (`Foto 03`)** — Segunda fotografía secundaria en formato panorámico con frase breve.
+6. **Itinerario del Día** — Línea de tiempo con los momentos clave.
+7. **Galería de Momentos (`Fotos 05–15`)** — Carrusel editorial de 11 fotografías con visor Lightbox.
+8. **Código de Vestimenta** — Etiqueta y paleta sugerida.
+9. **Mesa de Regalos** — Tienda departamental y lluvia de sobres.
+10. **Confirmación de Asistencia (`Foto 04` + Formulario RSVP)** — Tercera fotografía secundaria junto al llamado final para confirmar asistencia.
 
 ---
 
@@ -45,24 +39,25 @@ Brenda&Jorge/
 ├── PROJECT_OUTLINE.md      # Plan y arquitectura del proyecto
 ├── index.html              # Invitación principal en español
 ├── assets/
-│   ├── images/             # Fotos de la pareja y portada Open Graph
+│   ├── images/             # Colocar aquí las 15 fotografías (.jpg / .webp) + og-cover.jpg
 │   └── icons/              # Íconos SVG personalizados
 ├── styles/
 │   ├── tokens.css          # Variables de color, tipografía y espaciado
-│   └── main.css            # Estilos editoriales y diseño responsivo
+│   └── main.css            # Estilos editoriales, carrusel, lightbox y diseño responsivo
 └── scripts/
-    ├── config.js           # Datos editables (fecha, sedes, enlaces, endpoint RSVP)
+    ├── config.js           # Datos editables y listado de las 15 fotografías
     ├── countdown.js        # Lógica de la cuenta regresiva
     ├── calendar.js         # Generador de evento .ics para calendario
+    ├── gallery.js          # Carrusel editorial y visor Lightbox
     ├── rsvp.js             # Validación y envío asíncrono del formulario RSVP
     └── main.js             # Animaciones al hacer scroll y utilidades de UI
 ```
 
 ---
 
-## 4. Próximos Pasos de Personalización
+## 4. Cómo Cargar tus 15 Fotografías
 
-1. Reemplazar los valores de ejemplo en `scripts/config.js` y `index.html` (fecha real, sedes, enlaces de Google Maps y mesa de regalos).
-2. Agregar fotografías reales en `assets/images/` (incluyendo imagen `og-cover.jpg` para la vista previa al compartir en WhatsApp).
-3. Crear una cuenta gratuita en [Formspree](https://formspree.io/) o [Web3Forms](https://web3forms.com/) y colocar el endpoint/clave en `scripts/config.js`.
-4. Publicar en **GitHub Pages**, **Cloudflare Pages** o **Netlify**.
+1. Exporta tus 15 fotos favoritas optimizadas para web (idealmente `.webp` o `.jpg`, ~1600px de ancho máximo para portada/panorámicas y ~1200px para galería).
+2. Guárdalas dentro de `assets/images/` (por ejemplo: `hero.jpg`, `destacada-1.jpg`, `destacada-2.jpg`, `destacada-3.jpg` y `galeria-01.jpg` hasta `galeria-11.jpg`).
+3. Ajusta los nombres de archivo, textos alternativos (`alt`) y pies de foto opcionales en `scripts/config.js`.
+4. Mientras las imágenes reales no existan en la carpeta, cada espacio mostrará un marco editorial elegante indicando el número de foto correspondiente.
