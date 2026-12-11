@@ -48,35 +48,60 @@
     </header>
 
     <main>
-      <!-- Portada / Hero (Foto 01 — Principal) -->
-      <section id="inicio" class="hero">
-        <div class="hero__media">
-          <img
-            id="hero-bg-img"
-            class="hero__bg-img"
-            src=""
-            alt="Brenda y Jorge — Fotografía principal de portada"
-          />
-          <div class="hero__overlay" aria-hidden="true"></div>
-          <span class="hero__placeholder-badge">
-            Foto 01 · Portada (assets/images/hero.jpg)
-          </span>
+      <!-- Portada Unobstructed + Primera Tarjeta en Parallax (Foto 01) -->
+      <section id="inicio" class="hero-parallax" aria-label="Portada e invitación">
+        <div class="hero">
+          <div class="hero__media">
+            <img
+              id="hero-bg-img"
+              class="hero__bg-img"
+              src=""
+              alt="Brenda y Jorge — Fotografía principal de portada"
+            />
+            <div class="hero__overlay" aria-hidden="true"></div>
+            <span class="hero__placeholder-badge">
+              Foto 01 · Portada (assets/images/hero.jpg)
+            </span>
+          </div>
+
+          <a
+            href="#invitacion-card"
+            class="hero__scroll-btn"
+            id="hero-scroll-btn"
+            aria-label="Deslizar hacia la invitación"
+          >
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </a>
         </div>
 
-        <div class="hero__card reveal">
-          <span class="eyebrow">Nos Casamos</span>
-          <h1 class="hero__names">
-            Brenda <span class="hero__amp">&amp;</span> Jorge
-          </h1>
-          <p class="hero__date" id="hero-date">19 de Junio de 2027</p>
-          <p class="hero__location" id="hero-location">
-            Ciudad / Sede por confirmar
-          </p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#rsvp">Confirmar Asistencia</a>
-            <button class="btn btn--outline" id="add-calendar-btn" type="button">
-              Agregar al Calendario
-            </button>
+        <div id="invitacion-card" class="hero-card-layer">
+          <div class="hero__card reveal">
+            <span class="eyebrow">Nos Casamos</span>
+            <h1 class="hero__names">
+              Brenda <span class="hero__amp">&amp;</span> Jorge
+            </h1>
+            <p class="hero__date" id="hero-date">10 de Abril de 2027</p>
+            <p class="hero__location" id="hero-location">
+              Edo Mex / Jardín de Eventos La Hacienda
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#rsvp">Confirmar Asistencia</a>
+              <button class="btn btn--outline" id="add-calendar-btn" type="button">
+                Agregar al Calendario
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -231,8 +256,8 @@
             </div>
             <div class="timeline__item">
               <span class="timeline__time">18:30 hrs</span>
-              <h3 class="timeline__title">Cóctel de Bienvenida</h3>
-              <p class="timeline__desc">Bebidas, bocadillos y música ambiental.</p>
+              <h3 class="timeline__title">Bienvenida</h3>
+              <p class="timeline__desc">Bocadillos y música ambiental.</p>
             </div>
             <div class="timeline__item">
               <span class="timeline__time">20:00 hrs</span>
@@ -308,13 +333,13 @@
               <strong>Formal / Etiqueta</strong>
             </p>
             <p>
-              Agradecemos reservar el color blanco y tonos marfil exclusivamente para la novia.
+              Agradecemos el uso exclusivo de colores oscuros y reservar el color blanco y tonos marfil exclusivamente para la novia.
             </p>
             <div class="swatches" aria-label="Paleta sugerida">
-              <span class="swatch" style="background-color: #5e705b" title="Verde salvia"></span>
-              <span class="swatch" style="background-color: #8f9e8b" title="Salvia claro"></span>
-              <span class="swatch" style="background-color: #b08d57" title="Dorado suave"></span>
-              <span class="swatch" style="background-color: #4a453e" title="Gris topo oscuro"></span>
+              <span class="swatch" style="background-color: #233a1f" title="Verde olivo"></span>
+              <span class="swatch" style="background-color: #2b2a6d" title="Azul profundo"></span>
+              <span class="swatch" style="background-color: #4e3e26" title="Dorado mute"></span>
+              <span class="swatch" style="background-color: #552821" title="Rojo burgundy"></span>
             </div>
           </div>
         </div>

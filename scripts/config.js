@@ -2,14 +2,13 @@
 // Edita estos valores para personalizar fecha, sedes, endpoint RSVP y fotografías.
 window.WEDDING_CONFIG = {
   coupleNames: "Brenda & Jorge",
-  eventDateISO: "2027-06-19T17:00:00-06:00",
-  eventEndDateISO: "2027-06-20T02:00:00-06:00",
-  eventLocationSummary: "Ciudad / Sede por confirmar",
+  eventDateISO: "2027-04-10T17:00:00-06:00",
+  eventEndDateISO: "2027-04-11T02:00:00-06:00",
+  eventLocationSummary: "Edo Mex / Jardín de Eventos La Hacienda",
   eventDescription:
     "Ceremonia y recepción de la boda de Brenda y Jorge. ¡Gracias por acompañarnos!",
-  // Reemplaza con tu endpoint real de Formspree (https://formspree.io/f/TU_ID)
-  // o Web3Forms (https://api.web3forms.com/submit) con rsvpAccessKey.
-  rsvpEndpoint: "https://formspree.io/f/TU_ID_AQUI",
+  // Endpoint Formspree (https://formspree.io/f/myejkraj)
+  rsvpEndpoint: "https://formspree.io/f/myejkraj",
   rsvpAccessKey: "",
 
   // Curaduría de 15 fotografías:
